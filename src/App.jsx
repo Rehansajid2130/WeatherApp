@@ -141,7 +141,7 @@ const App = () => {
   return (
 
 
-    <Box padding={"20px"} display={"flex"} maxHeight={"100vh"} minHeight={"100vh"} margin={"0px"}
+    <Box padding={{ base: "15px", md: "20px" }} display={"flex"} minHeight={"100vh"} margin={"0px"}
     bgAttachment="scroll" bgImage={`url(${sunsetImage})`} bgSize="cover" flexDir={"column"} 
     justifyContent={"space-between"}>
 
@@ -149,16 +149,16 @@ const App = () => {
       <Header DaysData={DaysData} UserInput={UserInput} setUserInput={setUserInput} Getdata={Getdata} Searched={Searched} ChangeInput = {ChangeInput} />
 
         {isLoading && 
-        <Stack  h={"100vh"} w={"100%"} display={'flex'}  bgColor={""}>
+        <Stack minH={"100vh"} w={"100%"} display={'flex'}  bgColor={""}>
           <Stack flex="1" >
-          <Skeleton   width="50%" 
-          marginTop={"80px"} marginRight={"20px"} marginLeft={"80px"}
+          <Skeleton width={{ base: "100%", md: "50%" }} 
+          marginTop={"80px"} marginRight={"20px"} marginLeft={{ base: "0", md: "80px" }}
            height="230px" variant="pulse"
         />
-        <Stack display={"flex"} flexDir={"row"} w={"100%"} >
+        <Stack display={"flex"} flexDir={{ base: "column", md: "row" }} w={"100%"} align={{ base: "center", md: "flex-start" }}>
         {Array.from({ length: 7 }).map((_, i) =>(
-            <Box key={i}  w={"100%"} >
-          <Skeleton height="220px" width="80%"
+            <Box key={i} w={{ base: "90%", md: "100%" }} >
+          <Skeleton height="220px" width="100%"
           marginTop={"20px"} variant="pulse" />
           </Box>
         ))}
@@ -166,10 +166,10 @@ const App = () => {
         </Stack>
            </Stack>
         }
-      <Box w={"100%"} h={"100vh"} >
+      <Box w={"100%"} minH={!Searched ? "50vh" : "auto"} >
     {!Searched && !isLoading && 
          <Box w={"100%"} h={"50%"} alignItems={"center"} display={"flex"} justifyContent={"center"}
-        fontSize={80} color={"black"} fontWeight={800}
+        fontSize={{ base: "40px", md: "80px" }} color={"black"} fontWeight={800} textAlign={"center"} py={10}
         >
         <Text as={"span"} color={"#133964"}>Weather Forecast</Text>
 
@@ -178,12 +178,12 @@ const App = () => {
 
         {!Searched &&
 
-        <Box w={"100%"} h={"50%"} display={"flex"} 
-        justifyContent={"center"} color={"black"}>
+        <Box w={"100%"} display={"flex"} flexDir={{ base: "column", md: "row" }}
+        justifyContent={"center"} alignItems={"center"} color={"black"} gap={4}>
 
         <Input type='text'
         placeholder='Enter City Name'
-        w={"50%"}
+        w={{ base: "100%", md: "50%" }}
         border={"1px solid #ff6a5b"}
         color={"#ff6a5b"}
         borderRadius={"10px"}
@@ -198,7 +198,7 @@ const App = () => {
         backgroundColor={"#ff6a5b"}
         fontWeight={600}
         h={"50px"}
-        marginLeft={"20px"}
+        w={{ base: "100%", md: "fit-content" }}
         onClick={()=>{
           Getdata()
           ChangeInput()
