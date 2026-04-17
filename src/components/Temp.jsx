@@ -16,9 +16,7 @@ const Temp = ({DaysData ,getWeatherIcon}) => {
           Month: month,
           Date:dayNumber
         }))
-        console.log(DayDates);
-        console.log(DayDates.condition);
-        console.log(DayDates.Day);
+
     }
     getdates()
 },[])

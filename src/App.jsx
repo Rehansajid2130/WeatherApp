@@ -78,17 +78,17 @@ const App = () => {
     }
      catch (error) 
     {
-      console.log(Error);
+
     }
     finally{
-      console.log(Error);
+
 
       setIsLoading(false)
     }
   }
   const setdata = async (ApiData) => {
     
-    console.log(ApiData)
+
     setDaysData(prev => ({
       ...prev,
       Name: ApiData.address,
